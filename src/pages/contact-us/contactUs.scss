@@ -39,7 +39,7 @@
       }
     }
 
-    button {
+    button[type="submit"] {
       padding: 10px;
       font-size: 16px;
       color: #fff;
@@ -59,6 +59,22 @@
         cursor: not-allowed;
       }
     }
+  }
+
+  &__error {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #c62828;
+  }
+
+  // honeypot: off-screen for people, still in the form for bots
+  &__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .response-message {
@@ -89,7 +105,7 @@
         }
       }
 
-      button {
+      button[type="submit"] {
         font-size: 18px;
         padding: 12px;
       }
@@ -113,7 +129,7 @@
         }
       }
 
-      button {
+      button[type="submit"] {
         font-size: 18px;
         padding: 14px;
       }
