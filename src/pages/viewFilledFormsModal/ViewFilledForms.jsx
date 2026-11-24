@@ -38,7 +38,7 @@ const ViewFilledForm = ({ appointmentId, formTemplateId }) => {
     fields.map((field) => {
       const fieldValue = filledForm?.[field.id];
 
-      if (!field.type) {
+      if (!field.type || field.type === "paragraph") {
         return (
           <div key={field.id} className="read-only-field">
             <label>{field.title}</label>

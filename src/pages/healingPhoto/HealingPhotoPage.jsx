@@ -63,13 +63,6 @@ const HealingPhotoPage = () => {
 
   const header = (
     <header className="form-link-page__brand">
-      {session?.business?.logoUrl ? (
-        <img
-          src={session.business.logoUrl}
-          alt=""
-          className="form-link-page__logo"
-        />
-      ) : null}
       <span>{session?.business?.name || "PMU Forms"}</span>
     </header>
   );

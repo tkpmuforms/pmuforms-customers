@@ -43,7 +43,8 @@ export const renderFormFields = (
       required: isRequired,
     };
 
-    if (!field?.type) {
+    // read-only text; some older edits saved it as "paragraph"
+    if (!field?.type || field?.type === "paragraph") {
       return (
         <div key={field?.id} className="read-only-field">
           <label>{field?.title || ""}</label>

@@ -17,7 +17,7 @@ jest.mock("browser-image-compression", () => ({
 }));
 
 const session = (overrides = {}) => ({
-  business: { name: "Brow Studio", logoUrl: null },
+  business: { name: "Brow Studio" },
   clientFirstName: "Jane",
   services: ["Microblading"],
   photosUploaded: 0,

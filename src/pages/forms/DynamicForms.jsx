@@ -168,7 +168,11 @@ const DynamicForms = () => {
     if (!currentForm) return;
 
     const requiredFields = currentForm?.sections.flatMap(
-      (section) => section.data?.filter((field) => field.required) || [],
+      (section) =>
+        section.data?.filter(
+          (field) =>
+            field.required && field.type && field.type !== "paragraph"
+        ) || [],
     );
 
     const missingFields = requiredFields?.filter(
