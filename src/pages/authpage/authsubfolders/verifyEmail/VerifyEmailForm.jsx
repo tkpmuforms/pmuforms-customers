@@ -69,8 +69,9 @@ const VerifyEmailForm = () => {
         </form>
 
         <div className="terms-text">
-          By proceeding, you agree to our <a href="#">Terms and conditions</a>{" "}
-          and our <a href="#">Privacy policy</a>.
+          By proceeding, you agree to our{" "}
+          <a href="/terms-and-agreement">Terms of Service</a> and our{" "}
+          <a href="/privacy-policy">Privacy Policy</a>.
         </div>
       </div>
     </div>

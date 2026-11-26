@@ -136,6 +136,10 @@ export const renderFormFields = (
               {field?.title || ""}
               {isRequired ? <span className="required-star">*</span> : null}
             </label>
+            <p className="upload-id-warning">
+              Don't upload photos of your ID, driver's license, passport or
+              bank cards.
+            </p>
 
             {imageUploaded ? (
               <div>

@@ -143,6 +143,14 @@
   margin-left: 4px;
 }
 
+// Shown under every image field (DynamicForms and FormLinkPage).
+.upload-id-warning {
+  margin: -4px 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666;
+}
+
 @media (max-width: 768px) {
   .dynamic-forms {
     width: 90%;

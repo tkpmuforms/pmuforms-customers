@@ -71,6 +71,9 @@ const Navbar = ({ CreatenewClick }) => {
             <Link to="/privacy-policy">Privacy Policy</Link>
           </li>
           <li>
+            <Link to="/terms-and-agreement">Terms of Service</Link>
+          </li>
+          <li>
             <Link to="/support">Contact Support</Link>
           </li>
         </ul>

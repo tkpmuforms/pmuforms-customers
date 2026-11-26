@@ -1,0 +1,82 @@
+// Typography only; the page wrapper (.privacy-policy, .terms-agreement-container)
+// sets width, padding and font.
+.legal-document {
+  line-height: 1.6;
+  color: #333;
+
+  &__header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #8e2d8e;
+      margin: 0 0 8px;
+    }
+  }
+
+  &__updated {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 20px;
+    color: #8e2d8e;
+    margin: 24px 0 10px;
+  }
+
+  p {
+    margin: 0 0 15px;
+  }
+
+  ul {
+    margin: 0 0 20px;
+    padding-left: 20px;
+
+    li {
+      list-style: disc;
+      margin-bottom: 10px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    &__header h1 {
+      font-size: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p,
+    ul li {
+      font-size: 15px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    &__header h1 {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 17px;
+    }
+
+    p,
+    ul li {
+      font-size: 14px;
+    }
+  }
+
+  @media print {
+    h2 {
+      break-after: avoid;
+    }
+  }
+}

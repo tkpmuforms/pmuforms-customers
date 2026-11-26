@@ -152,6 +152,10 @@ const HealingPhotoPage = () => {
                 ? "Send another photo"
                 : "📷 Take or choose a photo"}
             </button>
+            <p className="healing-photo__id-note">
+              Only photos of the treated area, please. Don't send photos of
+              your ID, driver's license or bank cards.
+            </p>
           </>
         ) : (
           <p className="healing-photo__note">
