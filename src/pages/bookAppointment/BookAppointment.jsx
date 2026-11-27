@@ -1,4 +1,4 @@
-import { Checkbox, CircularProgress } from "@mui/material";
+import { Alert, Checkbox, CircularProgress } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import dayjs from "dayjs";
@@ -10,6 +10,10 @@ import { GoBackSvg } from "../../assets/svgs/DashboardSvg";
 import { useSnackbar } from "../../context/SnackbarContext";
 import { ROUTE_PATHS } from "../../routes/routes";
 import { bookAppointment, getArtistServices } from "../../services/services";
+import {
+  isNotTakingBookings,
+  notTakingBookingsMessage,
+} from "../../utils/bookingErrors";
 import "./bookAppointment.scss";
 
 dayjs.extend(utc);
@@ -27,6 +31,8 @@ const BookAppointment = () => {
   );
   const [loading, setLoading] = useState(false);
   const [fetchingServices, setFetchingServices] = useState(true);
+  // the artist isn't taking new online bookings: shown on the page, calmly
+  const [notTakingBookings, setNotTakingBookings] = useState("");
   const { showAlert } = useSnackbar();
 
   const userTimezone = dayjs.tz.guess();
@@ -94,6 +100,10 @@ const BookAppointment = () => {
         );
       });
     } catch (error) {
+      if (isNotTakingBookings(error)) {
+        setNotTakingBookings(notTakingBookingsMessage(error));
+        return;
+      }
       showAlert("error", "Error creating the appointment");
       console.error("Error creating the appointment:", error);
     } finally {
@@ -123,6 +133,16 @@ const BookAppointment = () => {
             Important: Don't wait until the day of your appointment. Some of
             this information must be filled out a few days in advance.
           </p>
+
+          {notTakingBookings && (
+            <Alert
+              severity="info"
+              role="status"
+              sx={{ textAlign: "left", marginBottom: "24px" }}
+            >
+              {notTakingBookings}
+            </Alert>
+          )}
 
           {fetchingServices ? (
             <div
@@ -234,7 +254,7 @@ const BookAppointment = () => {
                 <button
                   type="submit"
                   className="continue-button"
-                  disabled={loading}
+                  disabled={loading || !!notTakingBookings}
                 >
                   {loading ? "Processing..." : "Continue"}
                 </button>

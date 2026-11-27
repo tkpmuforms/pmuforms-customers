@@ -11,10 +11,18 @@ export const SnackbarProvider = ({ children }) => {
     open: false,
     type: "success",
     message: "",
+    sticky: false,
   });
 
-  const showAlert = (type, message) => {
-    setAlert({ open: true, type, message });
+  // { sticky: true } keeps a message up until it's closed, for news the
+  // person needs time to read
+  const showAlert = (type, message, options = {}) => {
+    setAlert({ open: true, type, message, sticky: !!options.sticky });
+  };
+
+  const handleClose = (_event, reason) => {
+    if (alert.sticky && reason === "clickaway") return;
+    setAlert({ ...alert, open: false });
   };
 
   return (
@@ -22,13 +30,13 @@ export const SnackbarProvider = ({ children }) => {
       {children}
       <Snackbar
         open={alert.open}
-        autoHideDuration={3000}
-        onClose={() => setAlert({ ...alert, open: false })}
+        autoHideDuration={alert.sticky ? null : 3000}
+        onClose={handleClose}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
         sx={{ zIndex: 9999 }}
       >
         <Alert
-          onClose={() => setAlert({ ...alert, open: false })}
+          onClose={handleClose}
           severity={alert.type}
           sx={{ width: "100%", zIndex: 9999 }}
         >
